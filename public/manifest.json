@@ -2,16 +2,15 @@
   "name": "Dice + Shared History",
   "version": "2.1.0",
   "manifest_version": 1,
-  "author": "Owlbear Rodeo",
-  "homepage_url": "https://extensions.owlbear.rodeo/dice",
-  "icon": "/logo.png",
-  "description": "Beautiful 3D dice with shared, room-based roll history, highlights and notes",
+  "author": "Saridpon",
+  "icon": "/Dice-History-Track/logo.png",
+  "description": "Dice with shared room history",
   "action": {
     "title": "Dice",
-    "icon": "/icon.svg",
-    "popover": "/",
+    "icon": "/Dice-History-Track/icon.svg",
+    "popover": "/Dice-History-Track/",
     "height": 700,
     "width": 375
   },
-  "background_url": "/background.html"
+  "background_url": "/Dice-History-Track/background.html"
 }
