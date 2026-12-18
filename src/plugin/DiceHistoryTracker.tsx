@@ -177,27 +177,29 @@ export function DiceHistoryTracker() {
       borderRadius: 4,
       border: `1px solid ${r.highlighted ? r.highlightColor : "rgba(0, 0, 0, 0.12)"}`,
       borderLeftWidth: r.highlighted ? 5 : 1,
-      backgroundColor: r.highlighted ? `${r.highlightColor}12` : "#fff"
+      backgroundColor: r.highlighted ? `${r.highlightColor}12` : "#fff",
+      color: "#000"
      }}>
       <Stack direction="row" alignItems="center" justifyContent="space-between">
        <div>
-  <Typography fontWeight={700}>
+  <Typography fontWeight={700} sx={{color:"#000"}}>
     {r.playerName}
   </Typography>
   <Typography
     variant="caption"
     color="text.secondary"
     component="div"
+    sx={{color:"#555"}}
   >
     {new Date(r.timestamp).toLocaleString()}
   </Typography>
 </div>
        <Stack direction="row" alignItems="center">
-        <Typography variant="h5" fontWeight={800}>{r.total}</Typography>
+        <Typography variant="h5" fontWeight={800} sx={{color:"#000"}}>{r.total}</Typography>
         <IconButton size="small" disabled={busy} onClick={()=>updateRoll(r.id,{highlighted:!r.highlighted})}>{r.highlighted?<StarIcon color="warning"/>:<StarBorderIcon/>}</IconButton>
        </Stack>
       </Stack>
-      <Typography variant="body2">{r.notation} · {r.dice.map(d=>`${d.type}:${d.value}`).join(" / ")}</Typography>
+      <Typography variant="body2" sx={{color:"#000"}}>{r.notation} · {r.dice.map(d=>`${d.type}:${d.value}`).join(" / ")}</Typography>
       <SharedNoteInput key={`${r.id}-${r.note}`} value={r.note} disabled={busy} onSave={note=>updateRoll(r.id,{note})}/>
      </div>)}
      {visible.length===0 && <Typography color="text.secondary" textAlign="center" py={3}>No rolls found in this session.</Typography>}
@@ -213,5 +215,5 @@ export function DiceHistoryTracker() {
 function SharedNoteInput({value,disabled,onSave}:{value:string;disabled:boolean;onSave:(value:string)=>void}) {
  const [draft,setDraft] = useState(value);
  useEffect(()=>setDraft(value),[value]);
- return <TextField fullWidth size="small" multiline minRows={1} maxRows={3} placeholder="Add a shared note…" inputProps={{maxLength:240}} value={draft} disabled={disabled} onChange={e=>setDraft(e.target.value)} onBlur={()=>{if(draft!==value) onSave(draft);}} sx={{mt:1}}/>;
+ return <TextField fullWidth size="small" multiline minRows={1} maxRows={3} placeholder="Add a shared note…" inputProps={{maxLength:240}} value={draft} disabled={disabled} onChange={e=>setDraft(e.target.value)} onBlur={()=>{if(draft!==value) onSave(draft);}} sx={{mt:1,"& .MuiInputBase-input":{color:"#000"},"& .MuiInputBase-input::placeholder":{color:"#555",opacity:1}}/>;
 }
