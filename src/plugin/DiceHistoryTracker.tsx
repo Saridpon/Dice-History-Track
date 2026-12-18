@@ -215,5 +215,5 @@ export function DiceHistoryTracker() {
 function SharedNoteInput({value,disabled,onSave}:{value:string;disabled:boolean;onSave:(value:string)=>void}) {
  const [draft,setDraft] = useState(value);
  useEffect(()=>setDraft(value),[value]);
- return <TextField fullWidth size="small" multiline minRows={1} maxRows={3} placeholder="Add a shared note…" inputProps={{maxLength:240}} value={draft} disabled={disabled} onChange={e=>setDraft(e.target.value)} onBlur={()=>{if(draft!==value) onSave(draft);}} sx={{mt:1,"& .MuiInputBase-input":{color:"#000"},"& .MuiInputBase-input::placeholder":{color:"#555",opacity:1}}/>;
+ return <TextField fullWidth size="small" multiline minRows={1} maxRows={3} placeholder="Add a shared note…" inputProps={{maxLength:240}} value={draft} disabled={disabled} onChange={e=>setDraft(e.target.value)} onBlur={()=>{if(draft!==value) onSave(draft);}} sx={{mt:1,"& .MuiInputBase-input":{color:"#000"},"& .MuiInputBase-input::placeholder":{color:"#555",opacity:1}}}/>;
 }
